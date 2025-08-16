@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Détection d'Émotions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<div class="container">
+    <h1>😊 Détection des Émotions</h1>
+
+    <!-- UPLOAD IMAGE -->
+    <label for="imageUpload" class="custom-file-upload">📁 Choisir une image</label>
+    <input id="imageUpload" type="file" accept="image/*" />
+
+    <!-- WEBCAM -->
+    <button id="webcamBtn">📷 Activer la Webcam</button>
+
+    <!-- PREVIEW -->
+    <img id="preview" alt="Aperçu image" />
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- RESULT -->
+    <div id="resultSection" style="display:none;">
+        <h2>Résultat</h2>
+        <p id="resultText"></p>
+        <p id="confidenceText"></p>
+    </div>
+
+    <!-- DETECT BUTTON -->
+    <button id="detectBtn">Analyser l'émotion</button>
+
+    <br />
+    <a href="{{ url_for('logout') }}">Déconnexion</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+</body>
+</html>
